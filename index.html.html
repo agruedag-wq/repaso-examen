@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Man | Fan Page Oficial</title>
+    <!-- Fuentes de Google: Bangers para títulos estilo cómic y Poppins para lectura cómoda -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            --red-spidey: #e62429;
+            --blue-spidey: #1a73e8;
+            --dark-bg: #111116;
+            --card-bg: #1e1e24;
+            --text-light: #f5f5f7;
+            --text-muted: #a0a0a5;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(17, 17, 22, 0.95);
+            border-bottom: 3px solid var(--red-spidey);
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: var(--red-spidey);
+            text-shadow: 2px 2px 0px #000;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            padding: 5px 10px;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--red-spidey);
+        }
+
+        /* --- SECCIÓN HERO --- */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(17, 17, 22, 1)), 
+                        url('https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            color: var(--text-light);
+            text-shadow: 4px 4px 0px var(--red-spidey), 7px 7px 0px #000;
+            margin-bottom: 10px;
+            animation: bounceIn 1.5s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            color: var(--text-muted);
+        }
+
+        .btn-cta {
+            background-color: var(--red-spidey);
+            color: white;
+            padding: 12px 30px;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            border-radius: 5px;
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0px #000;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000;
+            background-color: #ff333a;
+        }
+
+        .btn-cta:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        /* --- SECCIONES COMUNES --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            color: var(--red-spidey);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--blue-spidey);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- SECCIÓN HISTORIA --- */
+        .history-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .history-text p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .history-text strong {
+            color: var(--text-light);
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, var(--card-bg), #111);
+            border-left: 5px solid var(--red-spidey);
+            padding: 30px;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .quote-box p {
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .quote-box span {
+            color: var(--blue-spidey);
+            font-weight: bold;
+        }
+
+        /* --- SECCIÓN PODERES --- */
+        .powers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .power-card {
+            background-color: var(--card-bg);
+            border: 2px solid #222;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .power-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--red-spidey);
+        }
+
+        .power-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .power-card h3 {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .power-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- SECCIÓN TRAJES --- */
+        .suits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .suit-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .suit-card:hover {
+            transform: scale(1.03);
+        }
+
+        /* Imagen de fondo simulada con degradados de color temáticos de cada traje */
+        .suit-img {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bangers', cursive;
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .suit-classic {
+            background: linear-gradient(45deg, var(--red-spidey), var(--blue-spidey));
+        }
+
+        .suit-symbiote {
+            background: linear-gradient(45deg, #000000, #2c3e50);
+        }
+
+        .suit-miles {
+            background: linear-gradient(45deg, #111, var(--red-spidey));
+        }
+
+        .suit-info {
+            padding: 20px;
+        }
+
+        .suit-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .suit-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            background-color: #09090c;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 3px solid var(--blue-spidey);
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--red-spidey);
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            70% { transform: scale(0.9); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- DISEÑO RESPONSIVO --- */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Simplificado para móviles */
+            }
+
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO / NAVEGACIÓN -->
+    <header>
+        <div class="nav-container">
+            <a href="#hero" class="logo">SPIDEY-FAN</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#historia">Historia</a></li>
+                    <li><a href="#poderes">Poderes</a></li>
+                    <li><a href="#trajes">Trajes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>SPIDER-MAN</h1>
+            <p>Descubre el universo del héroe arácnido favorito de todos. El amigable vecino que protege la ciudad de Nueva York.</p>
+            <a href="#historia" class="btn-cta">Explorar Universo</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN HISTORIA -->
+    <section id="historia">
+        <h2 class="section-title">El Origen del Héroe</h2>
+        <div class="history-grid">
+            <div class="history-text">
+                <p>Creado por el legendario escritor <strong>Stan Lee</strong> y el artista <strong>Steve Ditko</strong>, Spider-Man hizo su primera aparición en el cómic <em>Amazing Fantasy #15</em> en agosto de 1962.</p>
+                <p>La historia sigue a <strong>Peter Parker</strong>, un tímido estudiante de secundaria huérfano que adquiere increíbles habilidades sobrehumanas después de ser mordido por una araña radiactiva. Tras la trágica pérdida de su tío Ben debido a su propia inacción, Peter aprende una dura pero crucial lección.</p>
+            </div>
+            <div class="quote-box">
+                <p>"Un gran poder conlleva una gran responsabilidad."</p>
+                <span>— Tío Ben / Stan Lee</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PODERES -->
+    <section id="poderes">
+        <h2 class="section-title">Habilidades Arácnidas</h2>
+        <div class="powers-grid">
+            <div class="power-card">
+                <div class="power-icon">🕷️</div>
+                <h3>Fuerza Proporcional</h3>
+                <p>Capacidad para levantar toneladas de peso, realizar saltos asombrosos y resistir golpes devastadores.</p>
+            </div>
+            <div class="power-card">
+                <div class="power-icon">🕸️</div>
+                <h3>Lanzatelarañas</h3>
+                <p>Dispositivos de su propia invención que disparan un fluido químico que se solidifica en fibras de telaraña ultra-resistentes.</p>
+            </div>
+            <div class="power-card">
+                <div class="power-icon">⚡</div>
+                <h3>Sentido Arácnido</h3>
+                <p>Un sexto sentido extrasensorial que le advierte del peligro inminente fracciones de segundo antes de que ocurra.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN TRAJES -->
+    <section id="trajes">
+        <h2 class="section-title">Armario del Héroe</h2>
+        <div class="suits-grid">
+            <!-- Traje Clásico -->
+            <div class="suit-card">
+                <div class="suit-img suit-classic">CLÁSICO</div>
+                <div class="suit-info">
+                    <h3>Rojo y Azul Tradicional</h3>
+                    <p>El diseño atemporal con el que Peter Parker comenzó su patrullaje. El emblema del pecho y los patrones de telarañas son inconfundibles en todo el mundo.</p>
+                </div>
+            </div>
+            <!-- Traje Simbionte -->
+            <div class="suit-card">
+                <div class="suit-img suit-symbiote">NEGRO</div>
+                <div class="suit-info">
+                    <h3>Traje Negro (Simbionte)</h3>
+                    <p>Un organismo alienígena que aumenta exponencialmente la fuerza física de Peter, pero que también corrompe gradualmente su mente y emociones.</p>
+                </div>
+            </div>
+            <!-- Traje Miles Morales -->
+            <div class="suit-card">
+                <div class="suit-img suit-miles">MILES M.</div>
+                <div class="suit-info">
+                    <h3>Traje de Miles Morales</h3>
+                    <p>Diseño en negro y rojo vibrante utilizado por el joven Miles de Brooklyn. Cuenta con habilidades extra como el veneno bioeléctrico y camuflaje.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2026 Spider-Man Fan Page. Hecho con 🕸️ por un verdadero fan.</p>
+        <p>Inspirado en los personajes de <a href="https://www.marvel.com/" target="_blank">Marvel Comics</a>.</p>
+    </footer>
+
+</body>
+</html>
